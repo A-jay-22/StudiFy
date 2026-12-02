@@ -192,7 +192,9 @@ export const Login = ({ onLogin, initialError = "" }) => {
   const handleGithubLogin = () => {
     setGithubLoading(true);
     setError("");
-    const apiBase = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/+$/, "");
+    const apiBase = (
+      import.meta.env.VITE_API_URL || "https://studify-backend-3xde.onrender.com/api"
+    ).replace(/\/+$/, "");
     window.location.href = `${apiBase}/auth/github`;
   };
 

@@ -1,11 +1,13 @@
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
-).replace(/\/+$/, "");
+import { API_BASE_URL, getStoredToken } from "./auth.js";
 
-async function request(path, options = {}) {
+export const request = async (path, options = {}) => {
   let response;
+  const token = getStoredToken();
   try {
-    const headers = { ...options.headers };
+    const headers = {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    };
     if (!(options.body instanceof FormData)) {
       headers["Content-Type"] = "application/json";
     }
@@ -15,7 +17,7 @@ async function request(path, options = {}) {
       headers,
     });
   } catch {
-    throw new Error("Cannot reach the Stud server. Check that the backend is running.");
+    throw new Error("Cannot reach the Studify server. Check that the backend is running.");
   }
 
   const data = await response.json().catch(() => ({}));
@@ -25,7 +27,7 @@ async function request(path, options = {}) {
     throw error;
   }
   return data;
-}
+};
 
 export const studyApi = {
   listItems: (kind) =>

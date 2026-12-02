@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Dashboard from "./component/Dashboard.jsx";
 import Login from "./component/Login.jsx";
-import { authApi, setStoredToken } from "./api/auth.js";
+import { API_BASE_URL, authApi, setStoredToken } from "./api/auth.js";
 import { StudyProvider } from "./StudyContext.jsx";
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
-).replace(/\/+$/, "");
+export { API_BASE_URL };
 
 export const PROFILE_AVATAR_KEY = "studify-profile-avatar";
 
